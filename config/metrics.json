@@ -1,0 +1,1 @@
+{"currency":"BRL","purchase_start":"2017-01-01","purchase_end_exclusive":"2018-09-01","late_days_min":1,"severe_days_min":5,"primary_min_orders":30,"min_reviews":10,"min_peer_share":0.5,"peer_min_other_orders":5,"followup_days":[30,60,90,180]}

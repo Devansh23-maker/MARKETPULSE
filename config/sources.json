@@ -1,0 +1,27 @@
+{
+  "owner": "Olist",
+  "datasets": [
+    "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist"
+  ],
+  "federal": {
+    "2016": "https://legis.sigepe.gov.br/sigepe-bgp-ws-legis/legis-service/download/?id=0000359629-ALPDF%2F2018",
+    "2017": "https://www.gov.br/servidor/pt-br/arquivos/161129_port_369_feriados_2017.pdf",
+    "2018": "https://legis.sigepe.gov.br/sigepe-bgp-ws-legis/legis-service/download/?id=0000359052-ALPDF%2F2018"
+  },
+  "national": [
+    "01-01",
+    "04-21",
+    "05-01",
+    "09-07",
+    "10-12",
+    "11-02",
+    "11-15",
+    "12-25"
+  ],
+  "passion": [
+    "2016-03-25",
+    "2017-04-14",
+    "2018-03-30"
+  ]
+}

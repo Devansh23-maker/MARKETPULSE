@@ -1,0 +1,5 @@
+# Historical seller ranking protocol
+
+Fix the comparison before reading its results. Reuse the existing weights, evidence rules and seller ID tie-break. Primary endpoint is the share of all single-seller late incidents captured at 25 investigations. Secondary endpoint is known late BRL. Examine 10 and 50 as sensitivity. Compare the two queues on identical candidate sets. Do not replace inactive sellers with hindsight.
+
+Rank every two months from July 2017 through July 2018 from the preceding six purchase months. Include only orders with observed arrival strictly before the cutoff and ratings answered strictly before the cutoff. Use local naive time. Evaluate the next two purchase months through August 2018. Each purchase belongs to at most one evaluation period. Report differences in shares using pooled numerators and denominators, period wins and overlap. This is a retrospective robustness test of the existing decision rule. The periods share sellers and overlapping history, and the full dataset was previously explored. They are not independent random draws or an untouched ML test set.
