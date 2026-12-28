@@ -1,0 +1,68 @@
+name: Portable analytics and public demo
+on:
+  push:
+    branches: ["main", "upgrade/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    name: Synthetic analytics (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    env:
+      MPLBACKEND: Agg
+      MARKETPULSE_REQUIRE_EXTERNAL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements-portable.txt
+      - run: python -m pip install -r requirements-portable.txt
+      # Private artifact integration tests belong to the original Windows acceptance run.
+      - name: Synthetic regression suite (no raw data or Desktop)
+        run: python -m pytest -q tests/test_portable.py tests/test_asof.py tests/test_operations.py tests/test_core.py tests/test_forward.py -k "not calendar and not missing_seller and not totals and not leads and not followup and not priority and not workbook and not preserved_ranking_inputs and not contiguous_evaluations"
+  postgres:
+    name: PostgreSQL 18 synthetic SQL integration
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: marketpulse_test
+          POSTGRES_USER: marketpulse
+          POSTGRES_PASSWORD: ci-only-synthetic-fixture
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U marketpulse -d marketpulse_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      MARKETPULSE_DB_DSN: "postgresql://marketpulse:ci-only-synthetic-fixture@127.0.0.1:5432/marketpulse_test"
+      MARKETPULSE_REQUIRE_EXTERNAL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-portable.txt
+      - run: python -m pip install -r requirements-portable.txt
+      - run: python -m src.core_cli --check
+  dashboard:
+    name: Dashboard data and interaction logic
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/demo.test.cjs
