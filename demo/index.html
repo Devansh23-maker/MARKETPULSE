@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore audited historical marketplace delivery reliability, seller review decisions and model evaluation.">
+  <title>MARKETPULSE | Operations Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script><script defer src="logic.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to dashboard</a>
+<div class="shell">
+  <aside>
+    <div class="brand"><span class="brandmark" aria-hidden="true">M</span><div><strong>MARKETPULSE</strong><small>Operations intelligence</small></div></div>
+    <nav aria-label="Dashboard navigation"><a href="#overview">Overview</a><a href="#seller">Seller investigations</a><a href="#delivery">Delivery and customers</a><a href="#predictive">Model evaluation</a><a href="#evidence">Methodology & sources</a></nav>
+    <div class="aside-footer"><span class="dot"></span> Audited historical snapshot<br><small>Brazil · 2016–2018</small><a href="https://github.com/Devansh23-maker/MARKETPULSE">Source repository</a></div>
+  </aside>
+  <main id="main">
+    <header id="overview">
+      <div class="header-meta"><span class="tag">PUBLIC RESEARCH DEMO</span><span>Snapshot v1.0.0</span></div>
+      <h1>Marketplace operations intelligence</h1>
+      <p>Explore which delivery failures deserve investigation and how alternative prioritisation rules performed on historical evidence.</p>
+      <div class="context"><span>Olist · Brazil</span><span>September 2016 – October 2018</span><span>Currency: BRL</span></div>
+    </header>
+    <section class="metrics" aria-label="Marketplace summary">
+      <article><span>Orders analysed</span><strong id="orders">—</strong><small>Full source history</small></article>
+      <article><span>Delivered product value</span><strong id="gmv">—</strong><small>GMV proxy, not revenue</small></article>
+      <article><span>Late-delivery rate</span><strong id="late-rate">—</strong><small id="late-detail">Eligible delivered orders</small></article>
+      <article><span>Late product-value exposure</span><strong id="exposure">—</strong><small>Known item value; no loss estimate</small></article>
+    </section>
+    <section id="seller" class="section">
+      <div class="section-head"><div><h2>Which sellers should the team investigate?</h2><p>Seven forward historical windows, 25 seller review slots each.</p></div><label for="period" class="control">Purchase period<select id="period"></select></label></div>
+      <div class="split">
+        <article class="panel">
+          <div class="panel-title"><h3>Late incidents covered</h3><span class="pill">Matched seller capacity</span></div>
+          <div class="compare" id="replay-result" aria-live="polite"></div>
+          <p class="note" id="replay-note"></p>
+        </article>
+        <article class="panel"><h3>Performance across periods</h3><p class="muted">Share of eligible single-seller incidents in each future window</p><div id="replay-chart" class="chart"></div><div class="legend"><span><i class="purple"></i>Volume</span><span><i class="blue"></i>Weighted</span></div></article>
+      </div>
+      <details><summary>View underlying seller comparison table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Period</th><th scope="col">All late incidents</th><th scope="col">Volume</th><th scope="col">Weighted</th></tr></thead><tbody id="replay-table"></tbody></table></div></details>
+    </section>
+    <section id="delivery" class="section">
+      <div class="section-head"><div><h2>Delivery experience</h2><p>Selected published contrasts. Rates and absolute counts answer different questions.</p></div></div>
+      <div class="split">
+        <article class="panel"><div class="panel-title"><h3>Regional comparison</h3><label for="region-metric" class="sr-only">Regional metric</label><select id="region-metric" aria-label="Regional metric"><option value="rate">Late rate (%)</option><option value="count">Late incidents</option></select></div><div id="regions" class="chart" aria-live="polite"></div><p class="note">Two published regions only. Region comparisons are observational and may reflect seller and category mix.</p></article>
+        <article class="panel"><h3>Review-score association</h3><p class="muted">Reviewed, eligible single-seller orders in analysis window</p><div id="reviews" class="chart"></div><p class="note">Association does not establish that delivery delay caused lower reviews.</p></article>
+        <article class="panel"><h3>Selected category exposure</h3><p class="muted">Late product value allocated to items</p><div id="categories" class="chart"></div><p class="note">Two categories from the executive brief. Exposure is not verified lost revenue.</p></article>
+        <article class="panel"><h3>Seller acquisition</h3><div class="mini-stat"><strong id="conversion">—</strong><span>90-day lead conversion</span></div><p id="conversion-detail" class="muted"></p><div id="acquisition" class="chart"></div><p class="note">Only matched sellers with an observable post-close window are counted in activation.</p></article>
+      </div>
+    </section>
+    <section id="predictive" class="section">
+      <div class="section-head"><div><h2>Predictive decision support</h2><p>Locked July–August 2018 holdout and all-approval capacity replay.</p></div><span class="decision">Recommendation: keep model offline</span></div>
+      <div class="split">
+        <article class="panel"><div class="panel-title"><h3>Confirmed late orders found</h3><label for="capacity" class="control">Review capacity<select id="capacity"><option value="1">1%</option><option value="5" selected>5%</option><option value="10">10%</option><option value="20">20%</option></select></label></div><p id="capacity-detail" class="muted"></p><div id="capacity-chart" class="chart" aria-live="polite"></div><div class="table-wrap"><table><thead><tr><th scope="col">Strategy</th><th scope="col">Hits</th><th scope="col">Hits / slots</th><th scope="col">Known late coverage</th></tr></thead><tbody id="capacity-table"></tbody></table></div><p class="note">Unknown outcomes do not count as confirmed late; all strategies had equal daily capacity. Identification is not prevention.</p></article>
+        <article class="panel"><div class="panel-title"><h3>Locked model comparison</h3><label for="model-metric" class="sr-only">Model metric</label><select id="model-metric" aria-label="Model metric"><option value="ap">Average precision (%)</option><option value="brier">Brier score (lower better)</option></select></div><div id="model-chart" class="chart" aria-live="polite"></div><p class="note">12,517 eligible deliveries; 600 late outcomes. Selected classifier underperformed seller history on average precision.</p></article>
+      </div>
+      <article class="panel drift"><h3>Why deployment was rejected</h3><p>Observed risk rose as mean model scores fell. No mechanism for the shift has been established.</p><div id="drift" class="chart"></div><div class="legend"><span><i class="purple"></i>Observed</span><span><i class="blue"></i>Predicted</span></div></article>
+    </section>
+    <section id="evidence" class="section">
+      <h2>Evidence, interpretation &amp; reproducibility</h2>
+      <div class="checks"><div><strong>8,034</strong><span>Historical metric matches</span></div><div><strong>29</strong><span>SQL failure checks</span></div><div><strong>33</strong><span>Historical regression tests</span></div></div>
+      <p>The public demo adapts only published aggregate results. It is a hosted, interactive historical snapshot; it does not connect to a live marketplace, expose seller or customer records, or run the private fitted estimator. The available filters select published comparison periods and capacities.</p>
+      <div class="source-links"><a href="https://github.com/Devansh23-maker/MARKETPULSE/blob/v1.0.0/reports/executive/brief.md">Executive brief</a><a href="https://github.com/Devansh23-maker/MARKETPULSE/blob/v1.0.0/reports/model-card.md">Model card</a><a href="https://github.com/Devansh23-maker/MARKETPULSE/blob/v1.0.0/reports/audit/core.md">Audit evidence</a><a href="https://github.com/Devansh23-maker/MARKETPULSE/blob/v1.0.0/docs/metrics.md">Metric definitions</a><a href="https://github.com/Devansh23-maker/MARKETPULSE/blob/v1.0.0/NOTICE.md">Full attribution</a></div>
+      <footer>Historical analysis and demo by Devansh23-maker. Olist <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">ecommerce</a> and <a href="https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist">marketing funnel</a> aggregate adaptations (reformatted, compared and visualised), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Noncommercial educational use. No endorsement implied. Original software under MIT.</footer>
+    </section>
+  </main>
+</div>
+<noscript>This interactive demo requires JavaScript. The published executive report and model card are linked above.</noscript>
+</body></html>

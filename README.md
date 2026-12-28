@@ -1,5 +1,13 @@
 # MARKETPULSE
 
+## Interactive public demonstration
+
+[Open MARKETPULSE Operations Intelligence](https://marketpulse-operations-intelligence.aheadcargo2048.chatgpt.site) · [Demo source](demo/README.md) · [Portable core setup](docs/portable-core.md)
+
+Explore published historical seller comparison periods, regional and customer outcomes, and review capacity strategies. The dashboard uses only the approved v1.0.0 aggregate results; it is an interactive historical snapshot and does not connect to a live marketplace or expose private workbooks, reports, data or model artifacts.
+
+The v1.1 development branch adds a portable SQL/Python runner and GitHub Actions synthetic checks while retaining v1.0's native Windows verification and locked ML evidence.
+
 ![At 25 seller reviews per window, late volume covered 485 more late orders than the weighted score across seven windows](docs/cover.svg)
 
 **Which 25 sellers should operations investigate first?** Start with past late-order volume when the goal is to cover as many incidents as possible. Use the weighted score to flag high rates and poor customer outcomes for investigation.
